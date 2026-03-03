@@ -1,0 +1,1654 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww36440\viewh19300\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<title>Propel Rewards v2 \'97 Prototype</title>\
+<style>\
+  * \{ box-sizing: border-box; margin: 0; padding: 0; \}\
+\
+  body \{\
+    background: #e8e8e8;\
+    display: flex;\
+    justify-content: center;\
+    align-items: center;\
+    min-height: 100vh;\
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;\
+    padding: 20px;\
+  \}\
+\
+  .device-wrapper \{\
+    display: flex;\
+    flex-direction: column;\
+    align-items: center;\
+    gap: 16px;\
+  \}\
+\
+  .screen-label \{\
+    font-size: 13px;\
+    color: #666;\
+    font-weight: 500;\
+    letter-spacing: 0.02em;\
+  \}\
+\
+  /* Phone shell */\
+  .phone \{\
+    width: 390px;\
+    height: 844px;\
+    background: #fff;\
+    border-radius: 48px;\
+    overflow: hidden;\
+    position: relative;\
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.08), inset 0 0 0 2px rgba(255,255,255,0.5);\
+  \}\
+\
+  /* Status bar */\
+  .status-bar \{\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+    padding: 14px 24px 0;\
+    font-size: 15px;\
+    font-weight: 600;\
+  \}\
+\
+  .status-icons \{\
+    display: flex;\
+    gap: 6px;\
+    align-items: center;\
+    font-size: 12px;\
+  \}\
+\
+  /* Screen system */\
+  .screen \{\
+    position: absolute;\
+    inset: 0;\
+    background: #fff;\
+    display: none;\
+    flex-direction: column;\
+    overflow-y: auto;\
+    overflow-x: hidden;\
+  \}\
+\
+  .screen.active \{ display: flex; \}\
+\
+  /* Bottom nav */\
+  .bottom-nav \{\
+    position: absolute;\
+    bottom: 0;\
+    left: 0;\
+    right: 0;\
+    height: 80px;\
+    background: #fff;\
+    border-top: 1px solid #f0f0f0;\
+    display: flex;\
+    align-items: flex-start;\
+    padding-top: 10px;\
+    z-index: 10;\
+  \}\
+\
+  .nav-item \{\
+    flex: 1;\
+    display: flex;\
+    flex-direction: column;\
+    align-items: center;\
+    gap: 4px;\
+    cursor: pointer;\
+    padding: 4px 0;\
+  \}\
+\
+  .nav-icon \{\
+    width: 24px;\
+    height: 24px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    position: relative;\
+  \}\
+\
+  .nav-icon svg \{ width: 22px; height: 22px; \}\
+\
+  .nav-label \{\
+    font-size: 10px;\
+    color: #999;\
+    font-weight: 500;\
+  \}\
+\
+  .nav-item.active .nav-label \{ color: #111; \}\
+  .nav-item.active svg \{ stroke: #111; \}\
+\
+  .nav-badge \{\
+    position: absolute;\
+    top: -3px;\
+    right: -5px;\
+    width: 8px;\
+    height: 8px;\
+    background: #e53e3e;\
+    border-radius: 50%;\
+    border: 1.5px solid #fff;\
+  \}\
+\
+  /* ===================== HOME SCREEN ===================== */\
+  #home \{\
+    background: #fff;\
+  \}\
+\
+  .home-header \{\
+    padding: 52px 20px 12px;\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: flex-start;\
+  \}\
+\
+  .home-title \{\
+    font-size: 28px;\
+    font-weight: 700;\
+    color: #111;\
+    line-height: 1.1;\
+  \}\
+\
+  .bell-btn \{\
+    width: 36px;\
+    height: 36px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    position: relative;\
+    cursor: pointer;\
+  \}\
+\
+  /* EBT Card */\
+  .ebt-card \{\
+    margin: 0 20px 16px;\
+    border: 1px solid #eee;\
+    border-radius: 16px;\
+    padding: 14px 16px;\
+    cursor: pointer;\
+  \}\
+\
+  .ebt-card-header \{\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+    margin-bottom: 10px;\
+  \}\
+\
+  .ebt-tag \{\
+    display: flex;\
+    align-items: center;\
+    gap: 6px;\
+    font-size: 14px;\
+    font-weight: 600;\
+    color: #111;\
+  \}\
+\
+  .ebt-icon \{\
+    width: 32px;\
+    height: 32px;\
+    background: #e8f5e9;\
+    border-radius: 8px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+  \}\
+\
+  .ebt-chevron \{ font-size: 13px; color: #999; \}\
+\
+  .ebt-balances \{\
+    display: flex;\
+    gap: 24px;\
+  \}\
+\
+  .ebt-balance-item \{\}\
+  .ebt-balance-amount \{\
+    font-size: 22px;\
+    font-weight: 700;\
+    color: #111;\
+  \}\
+  .ebt-balance-label \{\
+    font-size: 12px;\
+    color: #999;\
+    margin-top: 1px;\
+  \}\
+\
+  .ebt-last-txn \{\
+    display: flex;\
+    justify-content: space-between;\
+    margin-top: 10px;\
+    padding-top: 10px;\
+    border-top: 1px solid #f5f5f5;\
+  \}\
+\
+  .ebt-txn-name \{ font-size: 14px; color: #333; \}\
+  .ebt-txn-time \{ font-size: 12px; color: #999; margin-top: 2px; \}\
+  .ebt-txn-amount \{ font-size: 14px; font-weight: 600; color: #111; \}\
+\
+  /* Promo Banner */\
+  .promo-banner \{\
+    margin: 0 0 0;\
+    background: #c8dff5;\
+    padding: 24px 20px;\
+    display: flex;\
+    flex-direction: column;\
+    align-items: center;\
+    text-align: center;\
+    gap: 8px;\
+    position: relative;\
+    overflow: hidden;\
+    cursor: pointer;\
+  \}\
+\
+  .promo-illustration \{\
+    font-size: 48px;\
+    margin-bottom: 4px;\
+  \}\
+\
+  .promo-headline \{\
+    font-size: 20px;\
+    font-weight: 700;\
+    color: #111;\
+    line-height: 1.2;\
+  \}\
+\
+  .promo-sub \{\
+    font-size: 14px;\
+    color: #444;\
+    line-height: 1.4;\
+  \}\
+\
+  .promo-cta \{\
+    margin-top: 8px;\
+    background: #111;\
+    color: #fff;\
+    border: none;\
+    border-radius: 14px;\
+    padding: 14px 0;\
+    width: 100%;\
+    font-size: 16px;\
+    font-weight: 600;\
+    cursor: pointer;\
+    transition: opacity 0.15s;\
+  \}\
+\
+  .promo-cta:active \{ opacity: 0.85; \}\
+\
+  /* Divider between promo and offers */\
+  .section-divider \{\
+    height: 8px;\
+    background: #f5f5f5;\
+  \}\
+\
+  /* Offers section */\
+  .section-header \{\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+    padding: 16px 20px 8px;\
+  \}\
+\
+  .section-title \{\
+    font-size: 18px;\
+    font-weight: 700;\
+    color: #111;\
+  \}\
+\
+  .see-all \{\
+    font-size: 14px;\
+    color: #111;\
+    font-weight: 500;\
+    cursor: pointer;\
+  \}\
+\
+  .offer-row \{\
+    display: flex;\
+    align-items: center;\
+    padding: 12px 20px;\
+    gap: 14px;\
+    border-bottom: 1px solid #f5f5f5;\
+    cursor: pointer;\
+  \}\
+\
+  .offer-logo \{\
+    width: 48px;\
+    height: 48px;\
+    border-radius: 12px;\
+    overflow: hidden;\
+    flex-shrink: 0;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 22px;\
+    background: #f0f8f0;\
+  \}\
+\
+  .offer-info \{ flex: 1; \}\
+  .offer-name \{ font-size: 15px; font-weight: 600; color: #111; \}\
+  .offer-desc \{ font-size: 13px; color: #666; margin-top: 2px; \}\
+\
+  .shop-btn \{\
+    background: #fff;\
+    border: 1.5px solid #111;\
+    border-radius: 10px;\
+    padding: 8px 18px;\
+    font-size: 14px;\
+    font-weight: 600;\
+    color: #111;\
+    cursor: pointer;\
+    flex-shrink: 0;\
+    transition: background 0.15s, color 0.15s;\
+  \}\
+\
+  .shop-btn:active \{ background: #111; color: #fff; \}\
+\
+  /* Rewards toast */\
+  .rewards-toast \{\
+    position: absolute;\
+    bottom: 80px;\
+    left: 16px;\
+    right: 16px;\
+    background: #fff;\
+    border: 1px solid #eee;\
+    border-radius: 16px;\
+    padding: 14px 16px;\
+    display: flex;\
+    align-items: center;\
+    gap: 12px;\
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);\
+    cursor: pointer;\
+    z-index: 5;\
+  \}\
+\
+  .toast-icon \{\
+    width: 40px;\
+    height: 40px;\
+    background: #fff8e1;\
+    border-radius: 10px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 20px;\
+    flex-shrink: 0;\
+  \}\
+\
+  .toast-text \{ flex: 1; \}\
+  .toast-title \{ font-size: 14px; font-weight: 600; color: #111; \}\
+  .toast-sub \{ font-size: 12px; color: #999; margin-top: 2px; \}\
+  .toast-chevron \{ font-size: 16px; color: #999; \}\
+\
+  /* ===================== PRE-SHOP INTERSTITIAL ===================== */\
+  #preshop \{\
+    background: #c8dff5;\
+  \}\
+\
+  .preshop-header \{\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+    padding: 52px 20px 0;\
+  \}\
+\
+  .preshop-back \{\
+    width: 36px;\
+    height: 36px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    cursor: pointer;\
+    font-size: 20px;\
+    color: #111;\
+  \}\
+\
+  .preshop-title \{\
+    font-size: 16px;\
+    font-weight: 700;\
+    color: #111;\
+  \}\
+\
+  .preshop-close \{\
+    width: 36px;\
+    height: 36px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    cursor: pointer;\
+    font-size: 18px;\
+    color: #111;\
+  \}\
+\
+  .preshop-content \{\
+    flex: 1;\
+    display: flex;\
+    flex-direction: column;\
+    padding: 32px 24px 120px;\
+    gap: 20px;\
+  \}\
+\
+  .preshop-retailer-logo \{\
+    width: 72px;\
+    height: 72px;\
+    background: #fff;\
+    border-radius: 18px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 36px;\
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);\
+  \}\
+\
+  .preshop-headline \{\
+    font-size: 28px;\
+    font-weight: 800;\
+    color: #111;\
+    line-height: 1.15;\
+  \}\
+\
+  .preshop-sub \{\
+    font-size: 16px;\
+    color: #333;\
+    line-height: 1.5;\
+  \}\
+\
+  .preshop-how \{\
+    background: rgba(255,255,255,0.6);\
+    border-radius: 16px;\
+    padding: 16px;\
+    display: flex;\
+    flex-direction: column;\
+    gap: 12px;\
+  \}\
+\
+  .preshop-how-title \{\
+    font-size: 13px;\
+    font-weight: 700;\
+    color: #555;\
+    text-transform: uppercase;\
+    letter-spacing: 0.06em;\
+  \}\
+\
+  .preshop-step \{\
+    display: flex;\
+    gap: 12px;\
+    align-items: flex-start;\
+  \}\
+\
+  .preshop-step-num \{\
+    width: 24px;\
+    height: 24px;\
+    background: #111;\
+    border-radius: 50%;\
+    color: #fff;\
+    font-size: 12px;\
+    font-weight: 700;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    flex-shrink: 0;\
+    margin-top: 1px;\
+  \}\
+\
+  .preshop-step-text \{\
+    font-size: 14px;\
+    color: #333;\
+    line-height: 1.4;\
+  \}\
+\
+  .preshop-note \{\
+    font-size: 13px;\
+    color: #555;\
+    text-align: center;\
+    line-height: 1.5;\
+  \}\
+\
+  .preshop-footer \{\
+    position: absolute;\
+    bottom: 0;\
+    left: 0;\
+    right: 0;\
+    padding: 16px 20px 36px;\
+    background: #c8dff5;\
+  \}\
+\
+  .preshop-cta \{\
+    width: 100%;\
+    background: #111;\
+    color: #fff;\
+    border: none;\
+    border-radius: 14px;\
+    padding: 16px;\
+    font-size: 17px;\
+    font-weight: 700;\
+    cursor: pointer;\
+    transition: opacity 0.15s;\
+  \}\
+\
+  .preshop-cta:active \{ opacity: 0.85; \}\
+\
+  /* ===================== REWARDS HUB ===================== */\
+  #rewards \{\
+    background: #fff;\
+  \}\
+\
+  .rewards-header \{\
+    padding: 52px 20px 16px;\
+    display: flex;\
+    justify-content: space-between;\
+    align-items: center;\
+  \}\
+\
+  .rewards-page-title \{\
+    font-size: 24px;\
+    font-weight: 700;\
+    color: #111;\
+  \}\
+\
+  /* Balance card */\
+  .balance-card \{\
+    margin: 0 20px 4px;\
+    background: #c8dff5;\
+    border-radius: 20px;\
+    padding: 20px 20px 16px;\
+  \}\
+\
+  .balance-amount \{\
+    font-size: 48px;\
+    font-weight: 800;\
+    color: #111;\
+    letter-spacing: -1px;\
+    text-align: center;\
+    line-height: 1;\
+    margin-bottom: 4px;\
+  \}\
+\
+  .balance-label \{\
+    font-size: 11px;\
+    font-weight: 700;\
+    color: #666;\
+    letter-spacing: 0.12em;\
+    text-align: center;\
+    margin-bottom: 14px;\
+  \}\
+\
+  .balance-progress \{\
+    margin-bottom: 6px;\
+  \}\
+\
+  .progress-track \{\
+    height: 6px;\
+    background: rgba(0,0,0,0.12);\
+    border-radius: 99px;\
+    overflow: visible;\
+    position: relative;\
+  \}\
+\
+  .progress-fill \{\
+    height: 100%;\
+    background: #111;\
+    border-radius: 99px;\
+    width: 75%;\
+    position: relative;\
+  \}\
+\
+  .progress-star \{\
+    position: absolute;\
+    right: -10px;\
+    top: 50%;\
+    transform: translateY(-50%);\
+    font-size: 18px;\
+  \}\
+\
+  .progress-labels \{\
+    display: flex;\
+    justify-content: space-between;\
+    margin-top: 6px;\
+    font-size: 12px;\
+    color: #555;\
+    font-weight: 500;\
+  \}\
+\
+  .cashout-btn \{\
+    width: 100%;\
+    margin-top: 14px;\
+    background: #111;\
+    color: #fff;\
+    border: none;\
+    border-radius: 12px;\
+    padding: 14px;\
+    font-size: 16px;\
+    font-weight: 700;\
+    cursor: pointer;\
+    transition: opacity 0.15s;\
+  \}\
+\
+  .cashout-btn:active \{ opacity: 0.85; \}\
+  .cashout-btn:disabled \{ background: #ccc; cursor: default; \}\
+\
+  /* Shop CTA in rewards hub */\
+  .shop-again-banner \{\
+    margin: 12px 20px 4px;\
+    background: #f5f5f5;\
+    border-radius: 16px;\
+    padding: 14px 16px;\
+    display: flex;\
+    align-items: center;\
+    gap: 12px;\
+    cursor: pointer;\
+  \}\
+\
+  .shop-again-icon \{\
+    width: 40px;\
+    height: 40px;\
+    background: #e8f5e9;\
+    border-radius: 10px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 20px;\
+    flex-shrink: 0;\
+  \}\
+\
+  .shop-again-text \{ flex: 1; \}\
+  .shop-again-title \{ font-size: 14px; font-weight: 700; color: #111; \}\
+  .shop-again-sub \{ font-size: 12px; color: #666; margin-top: 2px; \}\
+  .shop-again-arrow \{ font-size: 16px; color: #999; \}\
+\
+  /* Reward rows */\
+  .reward-row \{\
+    display: flex;\
+    align-items: center;\
+    padding: 14px 20px;\
+    gap: 14px;\
+    border-bottom: 1px solid #f5f5f5;\
+  \}\
+\
+  .reward-logo \{\
+    width: 44px;\
+    height: 44px;\
+    border-radius: 12px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 22px;\
+    flex-shrink: 0;\
+    background: #f0f8f0;\
+  \}\
+\
+  .reward-info \{ flex: 1; \}\
+  .reward-name \{ font-size: 15px; font-weight: 600; color: #111; \}\
+  .reward-retailer \{ font-size: 13px; color: #999; margin-top: 2px; \}\
+\
+  .reward-right \{\
+    display: flex;\
+    flex-direction: column;\
+    align-items: flex-end;\
+    gap: 4px;\
+  \}\
+\
+  .reward-amount \{ font-size: 15px; font-weight: 700; color: #111; \}\
+\
+  .badge \{\
+    font-size: 11px;\
+    font-weight: 700;\
+    padding: 3px 8px;\
+    border-radius: 6px;\
+    white-space: nowrap;\
+  \}\
+\
+  .badge-timer \{ background: #fff3cd; color: #856404; \}\
+  .badge-claimed \{ color: #555; font-size: 12px; font-weight: 500; \}\
+  .badge-expired \{ background: #fce8e8; color: #b91c1c; \}\
+  .badge-pending \{ background: #e8f4e8; color: #166534; \}\
+\
+  .claim-btn \{\
+    background: #111;\
+    color: #fff;\
+    border: none;\
+    border-radius: 10px;\
+    padding: 8px 16px;\
+    font-size: 13px;\
+    font-weight: 700;\
+    cursor: pointer;\
+  \}\
+\
+  /* Participating retailers */\
+  .retailers-scroll \{\
+    padding: 8px 20px;\
+    display: flex;\
+    gap: 10px;\
+    overflow-x: auto;\
+    scrollbar-width: none;\
+  \}\
+\
+  .retailer-chip \{\
+    flex-shrink: 0;\
+    width: 44px;\
+    height: 44px;\
+    border-radius: 50%;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 20px;\
+    border: 1px solid #eee;\
+    background: #fff;\
+  \}\
+\
+  .retailer-chip-more \{\
+    font-size: 12px;\
+    font-weight: 700;\
+    color: #555;\
+    background: #f5f5f5;\
+  \}\
+\
+  /* ===================== POST PURCHASE ===================== */\
+  #postpurchase \{\
+    background: #fff;\
+  \}\
+\
+  .post-header \{\
+    padding: 52px 20px 16px;\
+    display: flex;\
+    align-items: center;\
+    gap: 12px;\
+  \}\
+\
+  .post-back \{\
+    font-size: 20px;\
+    cursor: pointer;\
+    color: #111;\
+  \}\
+\
+  .notification-list \{\
+    padding: 0 20px;\
+    display: flex;\
+    flex-direction: column;\
+    gap: 0;\
+  \}\
+\
+  .notif-row \{\
+    display: flex;\
+    gap: 14px;\
+    padding: 16px 0;\
+    border-bottom: 1px solid #f5f5f5;\
+    align-items: flex-start;\
+    cursor: pointer;\
+  \}\
+\
+  .notif-icon \{\
+    width: 44px;\
+    height: 44px;\
+    border-radius: 12px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 20px;\
+    flex-shrink: 0;\
+  \}\
+\
+  .notif-content \{ flex: 1; \}\
+  .notif-title \{ font-size: 15px; font-weight: 600; color: #111; line-height: 1.3; \}\
+  .notif-sub \{ font-size: 13px; color: #666; margin-top: 3px; line-height: 1.4; \}\
+  .notif-time \{ font-size: 12px; color: #bbb; white-space: nowrap; \}\
+  .notif-dot \{ width: 8px; height: 8px; background: #e53e3e; border-radius: 50%; margin-top: 6px; flex-shrink: 0; \}\
+\
+  /* ===================== TRANSITIONS ===================== */\
+  .fade-enter \{\
+    animation: fadeSlideIn 0.25s ease forwards;\
+  \}\
+\
+  @keyframes fadeSlideIn \{\
+    from \{ opacity: 0; transform: translateX(20px); \}\
+    to \{ opacity: 1; transform: translateX(0); \}\
+  \}\
+\
+  /* Scrollable content padding for nav */\
+  .scrollable-content \{\
+    padding-bottom: 90px;\
+    flex: 1;\
+  \}\
+\
+  /* Nav icons */\
+  .nav-item svg \{\
+    stroke: #999;\
+    fill: none;\
+    stroke-width: 1.8;\
+    stroke-linecap: round;\
+    stroke-linejoin: round;\
+  \}\
+\
+  .nav-item.active svg \{ stroke: #111; \}\
+\
+  /* Info label at top */\
+  .prototype-label \{\
+    font-size: 12px;\
+    color: #888;\
+    text-align: center;\
+    margin-bottom: 8px;\
+    font-weight: 400;\
+  \}\
+\
+  .screen-nav-hint \{\
+    background: #111;\
+    color: #fff;\
+    font-size: 12px;\
+    text-align: center;\
+    padding: 6px 12px;\
+    border-radius: 8px;\
+    margin-top: 8px;\
+  \}\
+\
+  .retailer-select-row \{\
+    display: flex;\
+    align-items: center;\
+    gap: 14px;\
+    background: #fff;\
+    border: 1.5px solid #eee;\
+    border-radius: 16px;\
+    padding: 14px 16px;\
+    cursor: pointer;\
+    transition: border-color 0.15s, background 0.15s;\
+  \}\
+\
+  .retailer-select-row:active \{\
+    background: #f5f5f5;\
+    border-color: #ccc;\
+  \}\
+\
+  .retailer-select-logo \{\
+    width: 48px;\
+    height: 48px;\
+    border-radius: 12px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 24px;\
+    flex-shrink: 0;\
+  \}\
+\
+  .retailer-select-name \{\
+    flex: 1;\
+    font-size: 16px;\
+    font-weight: 600;\
+    color: #111;\
+  \}\
+\
+  .retailer-select-arrow \{\
+    font-size: 20px;\
+    color: #999;\
+  \}\
+\
+  .retailer-select-logo \{\
+    width: 48px;\
+    height: 48px;\
+    border-radius: 12px;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    font-size: 24px;\
+    flex-shrink: 0;\
+    background: #fff;\
+    border: 1px solid #eee;\
+    padding: 4px;\
+    overflow: hidden;\
+  \}\
+\
+  .logo-fallback \{\
+    font-size: 13px;\
+    font-weight: 800;\
+    color: #555;\
+    background: #f0f0f0;\
+    width: 100%;\
+    height: 100%;\
+    display: flex;\
+    align-items: center;\
+    justify-content: center;\
+    border-radius: 8px;\
+  \}\
+\
+  .retailer-rate-badge \{\
+    font-size: 13px;\
+    font-weight: 700;\
+    padding: 4px 10px;\
+    border-radius: 8px;\
+    flex-shrink: 0;\
+  \}\
+\
+  .preshop-retailer-logo img \{\
+    width: 100%;\
+    height: 100%;\
+    object-fit: contain;\
+    border-radius: 12px;\
+  \}\
+\
+  @keyframes spin \{\
+    to \{ transform: rotate(360deg); \}\
+  \}\
+\
+</style>\
+</head>\
+<body>\
+\
+<div class="device-wrapper">\
+  <div class="prototype-label">Propel Rewards v2 \'97 Interactive Prototype \'b7 Instacart \'b7 2% Cash Back</div>\
+  <div class="phone">\
+\
+    <!-- ====== HOME SCREEN ====== -->\
+    <div class="screen active fade-enter" id="home">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="#111"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="1" width="2.5" height="2.5" rx="0.5" fill="none" stroke="#111" stroke-width="1"/></svg>\
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#111" stroke-width="1.5"><path d="M8 10.5C9.5 9 11.5 8 14 8M8 10.5C6.5 9 4.5 8 2 8M8 10.5L8 10.5M6 8.5C6.8 7.8 7.4 7.5 8 7.5C8.6 7.5 9.2 7.8 10 8.5M4 6.5C5.5 5.2 6.7 4.5 8 4.5C9.3 4.5 10.5 5.2 12 6.5M2 4.5C4 2.8 5.9 2 8 2C10.1 2 12 2.8 14 4.5"/></svg>\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div class="scrollable-content">\
+        <div class="home-header">\
+          <div class="home-title">Welcome back,<br>Marie</div>\
+          <div class="bell-btn" onclick="showScreen('postpurchase')">\
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>\
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>\
+            </svg>\
+            <div class="nav-badge"></div>\
+          </div>\
+        </div>\
+\
+        <!-- EBT Card -->\
+        <div class="ebt-card">\
+          <div class="ebt-card-header">\
+            <div class="ebt-tag">\
+              <div class="ebt-icon">\uc0\u55357 \u57042 </div>\
+              <span style="font-size:14px;font-weight:600">EBT</span>\
+              <span class="ebt-chevron">\'9b</span>\
+            </div>\
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>\
+          </div>\
+          <div class="ebt-balances">\
+            <div class="ebt-balance-item">\
+              <div class="ebt-balance-amount">$164.02</div>\
+              <div class="ebt-balance-label">Food stamps</div>\
+            </div>\
+            <div class="ebt-balance-item">\
+              <div class="ebt-balance-amount">$312.87</div>\
+              <div class="ebt-balance-label">Cash</div>\
+            </div>\
+          </div>\
+          <div class="ebt-last-txn">\
+            <div>\
+              <div class="ebt-txn-name">Walmart 23rd Street</div>\
+              <div class="ebt-txn-time">5 min ago</div>\
+            </div>\
+            <div class="ebt-txn-amount">-$23.60</div>\
+          </div>\
+        </div>\
+\
+        <!-- Promo banner -->\
+        <div class="promo-banner" onclick="showScreen('retailerselect')" style="padding:14px 20px;text-align:left;gap:8px;align-items:flex-start;">\
+          <div style="display:flex;align-items:center;gap:10px;width:100%;">\
+            <div style="font-size:28px;flex-shrink:0;">\uc0\u55358 \u56678 </div>\
+            <div style="flex:1;">\
+              <div style="font-size:15px;font-weight:700;color:#111;line-height:1.3;">Earn up to 5% cash back on groceries</div>\
+              <div style="font-size:12px;color:#444;margin-top:2px;">Online orders only. Shop from Propel each trip.</div>\
+            </div>\
+            <button class="promo-cta" onclick="event.stopPropagation(); showScreen('retailerselect')" style="margin:0;width:auto;padding:8px 14px;font-size:13px;flex-shrink:0;">Shop</button>\
+          </div>\
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">\
+            <div style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>IC</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+            </div>\
+            <div style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>DD</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+            </div>\
+            <div style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>WM</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+            </div>\
+            <div style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>AMZ</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+            </div>\
+            <div style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/bjs.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>BJ</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+            </div>\
+            <div style="font-size:12px;color:#666;margin-left:2px;">& more</div>\
+          </div>\
+        </div>\
+\
+        <div class="section-divider"></div>\
+\
+        <!-- Offers for you -->\
+        <div class="section-header">\
+          <div class="section-title">Offers for you</div>\
+          <div class="see-all">See all</div>\
+        </div>\
+\
+        <div class="offer-row">\
+          <div class="offer-logo" style="background:#fff;border:1px solid #eee;padding:4px"><img src="https://logo.clearbit.com/instacart.com" onerror="this.outerHTML='<span style=\\'font-size:11px;font-weight:800;color:#555\\'>IC</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="offer-info">\
+            <div class="offer-name">Instacart</div>\
+            <div class="offer-desc">5% cash back \'97 shop from here each trip</div>\
+          </div>\
+          <button class="shop-btn" onclick="selectRetailer('Instacart', 'https://logo.clearbit.com/instacart.com', '5%', 'IC')">Shop</button>\
+        </div>\
+\
+        <div class="offer-row">\
+          <div class="offer-logo" style="background:#fff;border:1px solid #eee;padding:4px"><img src="https://logo.clearbit.com/doordash.com" onerror="this.outerHTML='<span style=\\'font-size:11px;font-weight:800;color:#555\\'>DD</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="offer-info">\
+            <div class="offer-name">DoorDash</div>\
+            <div class="offer-desc">5% cash back \'97 shop from here each trip</div>\
+          </div>\
+          <button class="shop-btn" onclick="selectRetailer('DoorDash', 'https://logo.clearbit.com/doordash.com', '5%', 'DD')">Shop</button>\
+        </div>\
+\
+        <div class="offer-row">\
+          <div class="offer-logo" style="background:#fff;border:1px solid #eee;padding:4px"><img src="https://logo.clearbit.com/walmart.com" onerror="this.outerHTML='<span style=\\'font-size:11px;font-weight:800;color:#555\\'>WM</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="offer-info">\
+            <div class="offer-name">Walmart</div>\
+            <div class="offer-desc">3% cash back \'97 shop from here each trip</div>\
+          </div>\
+          <button class="shop-btn" onclick="selectRetailer('Walmart', 'https://logo.clearbit.com/walmart.com', '3%', 'WM')">Shop</button>\
+        </div>\
+\
+        <div class="offer-row">\
+          <div class="offer-logo" style="background:#fff;border:1px solid #eee;padding:4px"><img src="https://logo.clearbit.com/amazon.com" onerror="this.outerHTML='<span style=\\'font-size:11px;font-weight:800;color:#555\\'>AMZ</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="offer-info">\
+            <div class="offer-name">Amazon</div>\
+            <div class="offer-desc">2% cash back \'97 shop from here each trip</div>\
+          </div>\
+          <button class="shop-btn" onclick="selectRetailer('Amazon', 'https://logo.clearbit.com/amazon.com', '2%', 'AMZ')">Shop</button>\
+        </div>\
+\
+        <div class="offer-row">\
+          <div class="offer-logo" style="background:#fff;border:1px solid #eee;padding:4px"><img src="https://logo.clearbit.com/bjs.com" onerror="this.outerHTML='<span style=\\'font-size:11px;font-weight:800;color:#555\\'>BJ</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="offer-info">\
+            <div class="offer-name">BJ's Wholesale</div>\
+            <div class="offer-desc">3% cash back \'97 shop from here each trip</div>\
+          </div>\
+          <button class="shop-btn" onclick="selectRetailer('BJ\\'s Wholesale', 'https://logo.clearbit.com/bjs.com', '3%', 'BJ')">Shop</button>\
+        </div>\
+      </div>\
+\
+      <!-- Rewards toast -->\
+      <div class="rewards-toast" onclick="showScreen('rewards')">\
+        <div class="toast-icon">\uc0\u11088 </div>\
+        <div class="toast-text">\
+          <div class="toast-title">$1.75 in rewards earned</div>\
+          <div class="toast-sub">From your last Instacart order</div>\
+        </div>\
+        <div class="toast-chevron">\'9b</div>\
+      </div>\
+\
+      <!-- Bottom nav -->\
+      <div class="bottom-nav">\
+        <div class="nav-item active" onclick="showScreen('home')">\
+          <div class="nav-icon">\
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>\
+          </div>\
+          <span class="nav-label">Home</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon">\
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>\
+          </div>\
+          <span class="nav-label">Offers</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('rewards')">\
+          <div class="nav-icon">\
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>\
+            <div class="nav-badge"></div>\
+          </div>\
+          <span class="nav-label">Rewards</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon">\
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>\
+          </div>\
+          <span class="nav-label">Jobs</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon">\
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>\
+          </div>\
+          <span class="nav-label">More</span>\
+        </div>\
+      </div>\
+    </div>\
+\
+    <!-- ====== RETAILER SELECTION ====== -->\
+    <div class="screen" id="retailerselect">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div class="preshop-header">\
+        <div class="preshop-back" onclick="showScreen('home')">\uc0\u8592 </div>\
+        <div class="preshop-title">Propel Rewards</div>\
+        <div class="preshop-close" onclick="showScreen('home')">\uc0\u10005 </div>\
+      </div>\
+\
+      <!-- Progress bar -->\
+      <div style="height:3px;background:#eee;margin:12px 20px 0;">\
+        <div style="height:100%;width:50%;background:#111;border-radius:99px;"></div>\
+      </div>\
+\
+      <div class="preshop-content" style="padding-top:24px">\
+        <div style="font-size:24px;font-weight:800;color:#111;line-height:1.2;margin-bottom:4px">Where do you want to shop?</div>\
+        <div style="font-size:15px;color:#555;margin-bottom:20px;line-height:1.4">Earn cash back on groceries when you start your order from Propel. Rates vary by store.</div>\
+\
+        <div id="retailer-list" style="display:flex;flex-direction:column;gap:10px;">\
+\
+          <div class="retailer-select-row" onclick="selectRetailer('Instacart', 'https://logo.clearbit.com/instacart.com', '5%', 'IC')">\
+            <div class="retailer-select-logo"><img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='<span class=\\'logo-fallback\\'>IC</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+            <div class="retailer-select-name">Instacart</div>\
+            <div class="retailer-rate-badge" style="background:#e8f5e9;color:#166534">5% back</div>\
+            <div class="retailer-select-arrow">\'9b</div>\
+          </div>\
+\
+          <div class="retailer-select-row" onclick="selectRetailer('DoorDash', 'https://logo.clearbit.com/doordash.com', '5%', 'DD')">\
+            <div class="retailer-select-logo"><img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='<span class=\\'logo-fallback\\'>DD</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+            <div class="retailer-select-name">DoorDash</div>\
+            <div class="retailer-rate-badge" style="background:#e8f5e9;color:#166534">5% back</div>\
+            <div class="retailer-select-arrow">\'9b</div>\
+          </div>\
+\
+          <div class="retailer-select-row" onclick="selectRetailer('Walmart', 'https://logo.clearbit.com/walmart.com', '3%', 'WM')">\
+            <div class="retailer-select-logo"><img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span class=\\'logo-fallback\\'>WM</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+            <div class="retailer-select-name">Walmart</div>\
+            <div class="retailer-rate-badge" style="background:#e8f0ff;color:#3730a3">3% back</div>\
+            <div class="retailer-select-arrow">\'9b</div>\
+          </div>\
+\
+          <div class="retailer-select-row" onclick="selectRetailer('BJ\\'s Wholesale', 'https://logo.clearbit.com/bjs.com', '3%', 'BJ')">\
+            <div class="retailer-select-logo"><img src="https://logo.clearbit.com/bjs.com" onerror="this.parentNode.innerHTML='<span class=\\'logo-fallback\\'>BJ</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+            <div class="retailer-select-name">BJ's Wholesale</div>\
+            <div class="retailer-rate-badge" style="background:#e8f0ff;color:#3730a3">3% back</div>\
+            <div class="retailer-select-arrow">\'9b</div>\
+          </div>\
+\
+          <div class="retailer-select-row" onclick="selectRetailer('Amazon', 'https://logo.clearbit.com/amazon.com', '2%', 'AMZ')">\
+            <div class="retailer-select-logo"><img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='<span class=\\'logo-fallback\\'>AMZ</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+            <div class="retailer-select-name">Amazon</div>\
+            <div class="retailer-rate-badge" style="background:#fff3e0;color:#92400e">2% back</div>\
+            <div class="retailer-select-arrow">\'9b</div>\
+          </div>\
+\
+        </div>\
+      </div>\
+    </div>\
+\
+    <!-- ====== CASH OUT SCREEN ====== -->\
+    <div class="screen" id="cashout">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div style="padding:52px 20px 16px;display:flex;align-items:center;gap:12px;">\
+        <div onclick="showScreen('rewards')" style="font-size:20px;cursor:pointer;color:#111;">\uc0\u8592 </div>\
+        <div style="font-size:18px;font-weight:700;color:#111;">Cash out</div>\
+      </div>\
+\
+      <!-- Balance summary -->\
+      <div style="margin:0 20px 20px;background:#c8dff5;border-radius:20px;padding:20px;text-align:center;">\
+        <div style="font-size:42px;font-weight:800;color:#111;letter-spacing:-1px;line-height:1;">$5.75</div>\
+        <div style="font-size:11px;font-weight:700;color:#666;letter-spacing:0.12em;margin-top:4px;">AVAILABLE TO CASH OUT</div>\
+      </div>\
+\
+      <!-- Gift card options -->\
+      <div style="padding:0 20px;">\
+        <div style="font-size:13px;font-weight:600;color:#888;margin-bottom:12px;">Select a gift card</div>\
+\
+        <div onclick="showScreen('cashout_processing')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #eee;border-radius:16px;margin-bottom:10px;cursor:pointer;background:#fff;">\
+          <div style="width:52px;height:36px;background:#fef9c3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">\uc0\u55357 \u57042 </div>\
+          <div style="flex:1;">\
+            <div style="font-size:15px;font-weight:600;color:#111;">Instacart</div>\
+            <div style="font-size:12px;color:#999;margin-top:1px;">Gift card</div>\
+          </div>\
+          <div style="font-size:14px;color:#999;">\'9b</div>\
+        </div>\
+\
+        <div onclick="showScreen('cashout_processing')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #eee;border-radius:16px;margin-bottom:10px;cursor:pointer;background:#fff;">\
+          <div style="width:52px;height:36px;background:#fef3c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">\uc0\u55356 \u57172 </div>\
+          <div style="flex:1;">\
+            <div style="font-size:15px;font-weight:600;color:#111;">DoorDash</div>\
+            <div style="font-size:12px;color:#999;margin-top:1px;">Gift card</div>\
+          </div>\
+          <div style="font-size:14px;color:#999;">\'9b</div>\
+        </div>\
+\
+        <div onclick="showScreen('cashout_processing')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #eee;border-radius:16px;margin-bottom:10px;cursor:pointer;background:#fff;">\
+          <div style="width:52px;height:36px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">\uc0\u55357 \u57037 \u65039 </div>\
+          <div style="flex:1;">\
+            <div style="font-size:15px;font-weight:600;color:#111;">Amazon</div>\
+            <div style="font-size:12px;color:#999;margin-top:1px;">Gift card</div>\
+          </div>\
+          <div style="font-size:14px;color:#999;">\'9b</div>\
+        </div>\
+\
+        <div onclick="showScreen('cashout_processing')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #eee;border-radius:16px;margin-bottom:10px;cursor:pointer;background:#fff;">\
+          <div style="width:52px;height:36px;background:#dcfce7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">\uc0\u9749 </div>\
+          <div style="flex:1;">\
+            <div style="font-size:15px;font-weight:600;color:#111;">Starbucks</div>\
+            <div style="font-size:12px;color:#999;margin-top:1px;">Gift card</div>\
+          </div>\
+          <div style="font-size:14px;color:#999;">\'9b</div>\
+        </div>\
+\
+        <div onclick="showScreen('cashout_processing')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #eee;border-radius:16px;margin-bottom:10px;cursor:pointer;background:#fff;">\
+          <div style="width:52px;height:36px;background:#fce7f3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">\uc0\u55356 \u57217 </div>\
+          <div style="flex:1;">\
+            <div style="font-size:15px;font-weight:600;color:#111;">Visa</div>\
+            <div style="font-size:12px;color:#999;margin-top:1px;">Prepaid card</div>\
+          </div>\
+          <div style="font-size:14px;color:#999;">\'9b</div>\
+        </div>\
+      </div>\
+\
+      <!-- Bottom nav -->\
+      <div class="bottom-nav">\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nav-label">Home</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div><span class="nav-label">Offers</span></div>\
+        <div class="nav-item active"><div class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><span class="nav-label">Rewards</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><span class="nav-label">Jobs</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><span class="nav-label">More</span></div>\
+      </div>\
+    </div>\
+\
+    <!-- ====== CASH OUT PROCESSING ====== -->\
+    <div class="screen" id="cashout_processing">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <!-- Replicate rewards hub with "Creating gift card" state -->\
+      <div class="scrollable-content">\
+        <div class="rewards-header">\
+          <div class="rewards-page-title">Propel Rewards</div>\
+        </div>\
+\
+        <!-- Banner: cashing out temporarily off - matches Figma image 4 -->\
+        <div style="margin:0 20px 12px;background:#fff0f0;border-radius:12px;padding:12px 14px;">\
+          <div style="font-size:13px;color:#b91c1c;line-height:1.4;">Cashing out is temporarily turned off. Please check back later to cash out your rewards.</div>\
+        </div>\
+\
+        <div class="balance-card">\
+          <div class="balance-amount">$5.75</div>\
+          <div class="balance-label">REWARDS</div>\
+          <div class="balance-progress">\
+            <div class="progress-track">\
+              <div class="progress-fill" style="width:100%">\
+                <div class="progress-star">\uc0\u11088 </div>\
+              </div>\
+            </div>\
+            <div class="progress-labels"><span>$0.00</span><span>$5.00</span></div>\
+          </div>\
+          <!-- Creating gift card state \'97 matches Figma image 3 -->\
+          <button class="cashout-btn" disabled style="background:#e0e0e0;color:#999;display:flex;align-items:center;justify-content:center;gap:8px;">\
+            <span style="display:inline-block;width:14px;height:14px;border:2px solid #bbb;border-top-color:#888;border-radius:50%;animation:spin 0.8s linear infinite;"></span>\
+            Creating gift card\
+          </button>\
+        </div>\
+\
+        <div style="margin:12px 20px 4px;">\
+          <div style="font-size:12px;color:#888;margin-bottom:8px;font-weight:500;">Tap to start a new order</div>\
+          <div style="display:flex;gap:10px;align-items:center;">\
+            <div onclick="selectRetailer('Instacart','https://logo.clearbit.com/instacart.com','5%','IC')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>IC</span>'" style="width:32px;height:32px;object-fit:contain;"/></div>\
+            <div onclick="selectRetailer('DoorDash','https://logo.clearbit.com/doordash.com','5%','DD')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>DD</span>'" style="width:32px;height:32px;object-fit:contain;"/></div>\
+            <div onclick="selectRetailer('Walmart','https://logo.clearbit.com/walmart.com','3%','WM')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>WM</span>'" style="width:32px;height:32px;object-fit:contain;"/></div>\
+            <div onclick="selectRetailer('Amazon','https://logo.clearbit.com/amazon.com','2%','AMZ')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>AMZ</span>'" style="width:32px;height:32px;object-fit:contain;"/></div>\
+            <div onclick="selectRetailer('BJ\\'s Wholesale','https://logo.clearbit.com/bjs.com','3%','BJ')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;"><img src="https://logo.clearbit.com/bjs.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>BJ</span>'" style="width:32px;height:32px;object-fit:contain;"/></div>\
+          </div>\
+        </div>\
+\
+        <div class="section-header"><div class="section-title">Rewards</div><div class="see-all">See all</div></div>\
+        <div class="reward-row"><div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='IC'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div><div class="reward-info"><div class="reward-name">$2.14</div><div class="reward-retailer">Instacart \'b7 5% back \'b7 Today</div></div><div class="reward-right"><div class="reward-amount" style="color:#555;font-size:13px">\uc0\u10003  Earned</div></div></div>\
+        <div class="reward-row"><div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='DD'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div><div class="reward-info"><div class="reward-name">$1.87</div><div class="reward-retailer">DoorDash \'b7 5% back \'b7 Jan 24</div></div><div class="reward-right"><div class="reward-amount" style="color:#555;font-size:13px">\uc0\u10003  Earned</div></div></div>\
+        <div class="reward-row"><div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='WM'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div><div class="reward-info"><div class="reward-name">$1.08</div><div class="reward-retailer">Walmart \'b7 3% back \'b7 Jan 21</div></div><div class="reward-right"><div class="reward-amount" style="color:#555;font-size:13px">\uc0\u10003  Earned</div></div></div>\
+        <div class="reward-row"><div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='AMZ'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div><div class="reward-info"><div class="reward-name">$0.66</div><div class="reward-retailer">Amazon \'b7 2% back \'b7 Jan 15</div></div><div class="reward-right"><div class="reward-amount" style="color:#555;font-size:13px">\uc0\u10003  Earned</div></div></div>\
+      </div>\
+\
+      <div class="bottom-nav">\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="nav-label">Home</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div><span class="nav-label">Offers</span></div>\
+        <div class="nav-item active"><div class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><span class="nav-label">Rewards</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2v16"/></svg></div><span class="nav-label">Jobs</span></div>\
+        <div class="nav-item" onclick="showScreen('home')"><div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><span class="nav-label">More</span></div>\
+      </div>\
+    </div>\
+\
+    <!-- ====== RETAILER PLACEHOLDER ====== -->\
+    <div class="screen" id="retailersite">\
+      <div id="retailersite-header" style="background:#0071ce;padding:14px 20px;display:flex;align-items:center;gap:12px;">\
+        <div style="width:32px;height:32px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;" id="retailersite-header-logo">\
+          <img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:9px;font-weight:800;color:#555\\'>WM</span>'" style="width:24px;height:24px;object-fit:contain;"/>\
+        </div>\
+        <div id="retailersite-header-name" style="font-size:16px;font-weight:700;color:#fff;">Walmart</div>\
+      </div>\
+\
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;gap:20px;text-align:center;">\
+        <div style="width:72px;height:72px;background:#f0f0f0;border-radius:18px;display:flex;align-items:center;justify-content:center;" id="retailersite-logo">\
+          <img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:13px;font-weight:800;color:#555\\'>WM</span>'" style="width:52px;height:52px;object-fit:contain;"/>\
+        </div>\
+        <div id="retailersite-name" style="font-size:22px;font-weight:800;color:#111;line-height:1.2;">Walmart</div>\
+        <div style="font-size:14px;color:#888;line-height:1.5;max-width:260px;">This is a placeholder for the shopping experience. In the real flow, the user would complete their order here.</div>\
+      </div>\
+\
+      <div style="padding:16px 20px 48px;">\
+        <button onclick="showScreen('rewards')" style="width:100%;background:#111;color:#fff;border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;">\uc0\u8592  Return to Propel</button>\
+      </div>\
+    </div>\
+\
+    <!-- ====== PRE-SHOP INTERSTITIAL ====== -->\
+    <div class="screen" id="preshop">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div class="preshop-header">\
+        <div class="preshop-back" onclick="showScreen('retailerselect')">\uc0\u8592 </div>\
+        <div class="preshop-title">Propel Rewards</div>\
+        <div class="preshop-close" onclick="showScreen('home')">\uc0\u10005 </div>\
+      </div>\
+\
+      <!-- Progress bar -->\
+      <div style="height:3px;background:#eee;margin:12px 20px 0;">\
+        <div style="height:100%;width:100%;background:#111;border-radius:99px;"></div>\
+      </div>\
+\
+      <div class="preshop-content">\
+        <div class="preshop-retailer-logo" id="preshop-logo" style="background:#fff;border:1px solid #eee;padding:6px"><img src="https://logo.clearbit.com/instacart.com" style="width:100%;height:100%;object-fit:contain;border-radius:12px"/></div>\
+        <div class="preshop-headline">Earn <span id="preshop-rate">5%</span> cash back on this <span id="preshop-retailer-name">Instacart</span> order</div>\
+        <div class="preshop-sub">You'll earn <span id="preshop-rate-sub">5%</span> on your total order when you start shopping from here. Do this every trip to keep earning.</div>\
+\
+        <div class="preshop-how">\
+          <div class="preshop-how-title">How it works</div>\
+          <div class="preshop-step">\
+            <div class="preshop-step-num">1</div>\
+            <div class="preshop-step-text">Tap "Go to <span id="preshop-step1-name">Instacart</span>" below to open the app and start your order</div>\
+          </div>\
+          <div class="preshop-step">\
+            <div class="preshop-step-num">2</div>\
+            <div class="preshop-step-text">Complete your checkout in <span id="preshop-step2-name">Instacart</span> as usual</div>\
+          </div>\
+          <div class="preshop-step">\
+            <div class="preshop-step-num">3</div>\
+            <div class="preshop-step-text">Return to Propel \'97 your cash back will be added to your balance automatically</div>\
+          </div>\
+        </div>\
+\
+        <div class="preshop-note">\uc0\u9888 \u65039  To earn cash back, you must start every order from Propel \'97 not directly from the <span id="preshop-note-name">Instacart</span> app.</div>\
+      </div>\
+\
+      <div class="preshop-footer">\
+        <button class="preshop-cta" id="preshop-cta-btn" onclick="showScreen('retailersite')">Go to Instacart \uc0\u8594 </button>\
+      </div>\
+    </div>\
+\
+    <!-- ====== REWARDS HUB ====== -->\
+    <div class="screen" id="rewards">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div class="scrollable-content">\
+        <div class="rewards-header">\
+          <div class="rewards-page-title">Propel Rewards</div>\
+        </div>\
+\
+        <!-- Balance card -->\
+        <div class="balance-card">\
+          <div class="balance-amount">$5.75</div>\
+          <div class="balance-label">REWARDS</div>\
+          <div class="balance-progress">\
+            <div class="progress-track">\
+              <div class="progress-fill" style="width:100%">\
+                <div class="progress-star">\uc0\u11088 </div>\
+              </div>\
+            </div>\
+            <div class="progress-labels">\
+              <span>$0.00</span>\
+              <span>$5.00</span>\
+            </div>\
+          </div>\
+          <button class="cashout-btn" onclick="showScreen('cashout')">Cash out</button>\
+        </div>\
+\
+        <!-- Shop CTA \'97 compact icon row -->\
+        <div style="margin:12px 20px 4px;">\
+          <div style="font-size:12px;color:#888;margin-bottom:8px;font-weight:500;">Tap to start a new order</div>\
+          <div style="display:flex;gap:10px;align-items:center;">\
+            <div onclick="selectRetailer('Instacart','https://logo.clearbit.com/instacart.com','5%','IC')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>IC</span>'" style="width:32px;height:32px;object-fit:contain;"/>\
+            </div>\
+            <div onclick="selectRetailer('DoorDash','https://logo.clearbit.com/doordash.com','5%','DD')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>DD</span>'" style="width:32px;height:32px;object-fit:contain;"/>\
+            </div>\
+            <div onclick="selectRetailer('Walmart','https://logo.clearbit.com/walmart.com','3%','WM')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>WM</span>'" style="width:32px;height:32px;object-fit:contain;"/>\
+            </div>\
+            <div onclick="selectRetailer('Amazon','https://logo.clearbit.com/amazon.com','2%','AMZ')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>AMZ</span>'" style="width:32px;height:32px;object-fit:contain;"/>\
+            </div>\
+            <div onclick="selectRetailer('BJ\\'s Wholesale','https://logo.clearbit.com/bjs.com','3%','BJ')" style="width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #eee;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;">\
+              <img src="https://logo.clearbit.com/bjs.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>BJ</span>'" style="width:32px;height:32px;object-fit:contain;"/>\
+            </div>\
+          </div>\
+        </div>\
+\
+        <!-- Rewards list -->\
+        <div class="section-header">\
+          <div class="section-title">Rewards</div>\
+          <div class="see-all">See all</div>\
+        </div>\
+\
+        <div class="reward-row">\
+          <div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/instacart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>IC</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="reward-info">\
+            <div class="reward-name">$2.14</div>\
+            <div class="reward-retailer">Instacart \'b7 5% back \'b7 Today</div>\
+          </div>\
+          <div class="reward-right">\
+            <div class="reward-amount" style="color:#555; font-size:13px">\uc0\u10003  Earned</div>\
+          </div>\
+        </div>\
+\
+        <div class="reward-row">\
+          <div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/doordash.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>DD</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="reward-info">\
+            <div class="reward-name">$1.87</div>\
+            <div class="reward-retailer">DoorDash \'b7 5% back \'b7 Jan 24</div>\
+          </div>\
+          <div class="reward-right">\
+            <div class="reward-amount" style="color:#555; font-size:13px">\uc0\u10003  Earned</div>\
+          </div>\
+        </div>\
+\
+        <div class="reward-row">\
+          <div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/walmart.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>WM</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="reward-info">\
+            <div class="reward-name">$1.08</div>\
+            <div class="reward-retailer">Walmart \'b7 3% back \'b7 Jan 21</div>\
+          </div>\
+          <div class="reward-right">\
+            <div class="reward-amount" style="color:#555; font-size:13px">\uc0\u10003  Earned</div>\
+          </div>\
+        </div>\
+\
+        <div class="reward-row">\
+          <div class="reward-logo" style="background:#fff;border:1px solid #eee;padding:3px"><img src="https://logo.clearbit.com/amazon.com" onerror="this.parentNode.innerHTML='<span style=\\'font-size:10px;font-weight:800;color:#555\\'>AMZ</span>'" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/></div>\
+          <div class="reward-info">\
+            <div class="reward-name">$0.66</div>\
+            <div class="reward-retailer">Amazon \'b7 2% back \'b7 Jan 15</div>\
+          </div>\
+          <div class="reward-right">\
+            <div class="reward-amount" style="color:#555; font-size:13px">\uc0\u10003  Earned</div>\
+          </div>\
+        </div>\
+\
+        <!-- Participating retailers -->\
+        <div class="section-header">\
+          <div class="section-title">Participating retailers</div>\
+          <div class="see-all">See all</div>\
+        </div>\
+\
+        <div class="retailers-scroll">\
+          <div class="retailer-chip">\uc0\u55357 \u57042 </div>\
+          <div class="retailer-chip">\uc0\u55356 \u57322 </div>\
+          <div class="retailer-chip">\uc0\u55357 \u57037 \u65039 </div>\
+          <div class="retailer-chip">\uc0\u55356 \u57324 </div>\
+          <div class="retailer-chip retailer-chip-more">+18</div>\
+        </div>\
+\
+        <!-- Gift cards -->\
+        <div class="section-header" style="margin-top:8px">\
+          <div class="section-title">Gift cards</div>\
+          <div class="see-all">See all</div>\
+        </div>\
+        <div style="padding: 8px 20px 16px; display:flex; gap:10px;">\
+          <div style="width:80px;height:48px;background:#f5f5f5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">\uc0\u55356 \u57217 </div>\
+          <div style="width:80px;height:48px;background:#f5f5f5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">\uc0\u55357 \u57042 </div>\
+          <div style="width:80px;height:48px;background:#f5f5f5;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;">\uc0\u9749 </div>\
+        </div>\
+      </div>\
+\
+      <!-- Bottom nav -->\
+      <div class="bottom-nav">\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>\
+          <span class="nav-label">Home</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div>\
+          <span class="nav-label">Offers</span>\
+        </div>\
+        <div class="nav-item active">\
+          <div class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>\
+          <span class="nav-label">Rewards</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>\
+          <span class="nav-label">Jobs</span>\
+        </div>\
+        <div class="nav-item" onclick="showScreen('home')">\
+          <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>\
+          <span class="nav-label">More</span>\
+        </div>\
+      </div>\
+    </div>\
+\
+    <!-- ====== NOTIFICATIONS / POST PURCHASE ====== -->\
+    <div class="screen" id="postpurchase">\
+      <div class="status-bar">\
+        <span>9:41</span>\
+        <div class="status-icons">\
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="#111"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#111" stroke-width="1.2" fill="none"/><rect x="1.5" y="2.5" width="18" height="7" rx="2"/><rect x="22.5" y="4" width="2" height="4" rx="1"/></svg>\
+        </div>\
+      </div>\
+\
+      <div class="post-header">\
+        <div class="post-back" onclick="showScreen('home')">\uc0\u8592 </div>\
+        <div style="font-size:18px;font-weight:700;color:#111">Notifications</div>\
+      </div>\
+\
+      <div class="notification-list">\
+        <div class="notif-row" onclick="showScreen('rewards')">\
+          <div class="notif-icon" style="background:#fff8e1">\uc0\u11088 </div>\
+          <div class="notif-content">\
+            <div class="notif-title">$1.42 cash back earned</div>\
+            <div class="notif-sub">Your Instacart order earned 2% back. It's been added to your rewards balance automatically.</div>\
+          </div>\
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">\
+            <div class="notif-time">2m</div>\
+            <div class="notif-dot"></div>\
+          </div>\
+        </div>\
+\
+        <div class="notif-row">\
+          <div class="notif-icon" style="background:#e8f4e8">\uc0\u55357 \u57042 </div>\
+          <div class="notif-content">\
+            <div class="notif-title">Ready to shop Instacart?</div>\
+            <div class="notif-sub">Start your order from Propel to earn 2% cash back on every purchase.</div>\
+          </div>\
+          <div class="notif-time">1d</div>\
+        </div>\
+\
+        <div class="notif-row">\
+          <div class="notif-icon" style="background:#e3f2fd">\uc0\u55357 \u56499 </div>\
+          <div class="notif-content">\
+            <div class="notif-title">Save 50% on Amazon Prime</div>\
+            <div class="notif-sub">Since you have an EBT card, you're eligible to try Prime for 30 days then pay $6.99/month.</div>\
+          </div>\
+          <div class="notif-time">4d</div>\
+        </div>\
+\
+        <div class="notif-row">\
+          <div class="notif-icon" style="background:#f3e5f5">\uc0\u55356 \u57307 \u65039 </div>\
+          <div class="notif-content">\
+            <div class="notif-title">Is your Medicare plan working for you?</div>\
+            <div class="notif-sub">If not, you can change it through March 31. Read about Medicare Advantage Open Enrollment.</div>\
+          </div>\
+          <div class="notif-time">23d</div>\
+        </div>\
+      </div>\
+    </div>\
+\
+  </div>\
+  <div class="screen-nav-hint">Tap "Shop" or "Shop Instacart now" to walk through the flow \uc0\u8594 </div>\
+</div>\
+\
+<script>\
+  function showScreen(id) \{\
+    document.querySelectorAll('.screen').forEach(s => \{\
+      s.classList.remove('active', 'fade-enter');\
+    \});\
+    const target = document.getElementById(id);\
+    target.classList.add('active');\
+    setTimeout(() => target.classList.add('fade-enter'), 10);\
+    target.scrollTop = 0;\
+  \}\
+\
+  function selectRetailer(name, logoUrl, rate, initials) \{\
+    const logoImg = '<img src="' + logoUrl + '" onerror="this.parentNode.innerHTML=\\'<span style=\\\\\\'font-size:10px;font-weight:800;color:#555\\\\\\'>' + initials + '</span>\\'" style="width:100%;height:100%;object-fit:contain;border-radius:12px"/>';\
+\
+    // Update preshop interstitial\
+    const logoEl = document.getElementById('preshop-logo');\
+    logoEl.style = 'background:#fff;border:1px solid #eee;padding:6px';\
+    logoEl.innerHTML = logoImg;\
+    document.getElementById('preshop-retailer-name').textContent = name;\
+    document.getElementById('preshop-rate').textContent = rate;\
+    document.getElementById('preshop-rate-sub').textContent = rate;\
+    document.getElementById('preshop-step1-name').textContent = name;\
+    document.getElementById('preshop-step2-name').textContent = name;\
+    document.getElementById('preshop-note-name').textContent = name;\
+    document.getElementById('preshop-cta-btn').textContent = 'Go to ' + name + ' \uc0\u8594 ';\
+\
+    // Update retailer placeholder screen\
+    document.getElementById('retailersite-header-name').textContent = name;\
+    document.getElementById('retailersite-header-logo').innerHTML = '<img src="' + logoUrl + '" onerror="this.parentNode.innerHTML=\\'<span style=\\\\\\'font-size:9px;font-weight:800;color:#555\\\\\\'>' + initials + '</span>\\'" style="width:24px;height:24px;object-fit:contain;"/>';\
+    document.getElementById('retailersite-logo').innerHTML = '<img src="' + logoUrl + '" onerror="this.parentNode.innerHTML=\\'<span style=\\\\\\'font-size:13px;font-weight:800;color:#555\\\\\\'>' + initials + '</span>\\'" style="width:52px;height:52px;object-fit:contain;"/>';\
+    document.getElementById('retailersite-name').textContent = name;\
+\
+    showScreen('preshop');\
+  \}\
+</script>\
+</body>\
+</html>}
